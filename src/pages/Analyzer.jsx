@@ -5,12 +5,15 @@ import { rules, phaseById, phaseNames } from '../data/rules'
 function Analyzer() {
   const [form, setForm] = useState({
     industry: 'food',
+    structure: 'pvt',
+    land: 'industrial',
     district: 'Pune',
     investment: 2,
     employees: 40,
     powerKw: 50,
     usesWater: false,
     hazardous: false,
+    boiler: false,
   })
   const [result, setResult] = useState(null)
 
@@ -45,50 +48,89 @@ function Analyzer() {
 
   return (
     <main>
-      <section>
-        <h2>Approval Analyzer</h2>
-        <form className="form" onSubmit={handleSubmit}>
-          <label>
-            Industry
-            <select name="industry" value={form.industry} onChange={handleChange}>
-              <option value="food">Food processing</option>
-              <option value="chemicals">Chemicals</option>
-              <option value="garments">Garments</option>
-              <option value="engineering">Engineering</option>
-            </select>
-          </label>
+      <section className="analyzer">
+        <p className="eyebrow">Approval Analyzer</p>
+        <h2>Tell us about your project</h2>
+        <p className="section-sub">
+          Answer a few questions and we will list every approval you need, in the right order.
+        </p>
 
-          <label>
-            District
-            <input name="district" value={form.district} onChange={handleChange} />
-          </label>
+        <form className="afrm" onSubmit={handleSubmit}>
+          <h3 className="group-title">1. About your business</h3>
+          <div className="agrid">
+            <label>
+              Industry
+              <select name="industry" value={form.industry} onChange={handleChange}>
+                <option value="food">Food processing</option>
+                <option value="chemicals">Chemicals</option>
+                <option value="garments">Garments</option>
+                <option value="engineering">Engineering</option>
+              </select>
+            </label>
 
-          <label>
-            Investment (₹ crore)
-            <input type="number" name="investment" value={form.investment} onChange={handleChange} />
-          </label>
+            <label>
+              Business structure
+              <select name="structure" value={form.structure} onChange={handleChange}>
+                <option value="prop">Proprietorship</option>
+                <option value="partner">Partnership</option>
+                <option value="llp">LLP</option>
+                <option value="pvt">Private Limited</option>
+              </select>
+            </label>
 
-          <label>
-            Employees
-            <input type="number" name="employees" value={form.employees} onChange={handleChange} />
-          </label>
+            <label>
+              District
+              <input name="district" value={form.district} onChange={handleChange} />
+              <small>Where the unit will be located</small>
+            </label>
 
-          <label>
-            Power load (kW)
-            <input type="number" name="powerKw" value={form.powerKw} onChange={handleChange} />
-          </label>
+            <label>
+              Land type
+              <select name="land" value={form.land} onChange={handleChange}>
+                <option value="industrial">Industrial plot (MIDC)</option>
+                <option value="agri">Agricultural land</option>
+                <option value="leased">Leased premises</option>
+              </select>
+            </label>
 
-          <label className="check">
-            <input type="checkbox" name="usesWater" checked={form.usesWater} onChange={handleChange} />
-            Uses water in processing or releases effluent
-          </label>
+            <label>
+              Investment (₹ crore)
+              <input type="number" min="0" step="0.1" name="investment" value={form.investment} onChange={handleChange} />
+              <small>Plant, machinery and building</small>
+            </label>
 
-          <label className="check">
-            <input type="checkbox" name="hazardous" checked={form.hazardous} onChange={handleChange} />
-            Stores or handles hazardous materials
-          </label>
+            <label>
+              Employees
+              <input type="number" min="1" name="employees" value={form.employees} onChange={handleChange} />
+              <small>Include contract staff</small>
+            </label>
+          </div>
 
-          <button type="submit" className="btn">Generate checklist</button>
+          <h3 className="group-title">2. Operations and safety</h3>
+          <div className="agrid">
+            <label>
+              Power load (kW)
+              <input type="number" min="1" name="powerKw" value={form.powerKw} onChange={handleChange} />
+              <small>Expected connected load</small>
+            </label>
+          </div>
+
+          <div className="checks">
+            <label className="check">
+              <input type="checkbox" name="usesWater" checked={form.usesWater} onChange={handleChange} />
+              Uses water in processing or releases effluent
+            </label>
+            <label className="check">
+              <input type="checkbox" name="hazardous" checked={form.hazardous} onChange={handleChange} />
+              Stores or handles hazardous materials
+            </label>
+            <label className="check">
+              <input type="checkbox" name="boiler" checked={form.boiler} onChange={handleChange} />
+              Uses a boiler
+            </label>
+          </div>
+
+          <button type="submit" className="btn full">Generate my checklist</button>
         </form>
 
         {result && (

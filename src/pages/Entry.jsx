@@ -16,9 +16,10 @@ function friendly(code) {
   if (code === 'auth/weak-password') return 'Choose a stronger password (at least 8 characters).'
   if (code === 'auth/too-many-requests') return 'Too many attempts. Please wait and try again.'
   if (code === 'auth/invalid-email') return 'Enter a valid email address.'
-  return 'Incorrect email or password.'
+  if (code === 'auth/invalid-credential' || code === 'auth/wrong-password' || code === 'auth/user-not-found')
+    return 'Incorrect email or password.'
+  return 'Something went wrong (' + code + '). Please try again.'
 }
-
 const points = [
   { icon: SearchCheck, title: 'Find every approval', text: 'Know exactly which licences and NOCs your project needs.' },
   { icon: Workflow, title: 'Save time', text: 'See how parallel processing cuts your waiting days.' },
@@ -64,7 +65,8 @@ function Entry() {
         }
         navigate('/home')
       }
-    } catch (err) {
+        } catch (err) {
+      console.error(err)
       setError(friendly(err.code))
     }
   }
