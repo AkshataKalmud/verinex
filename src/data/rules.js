@@ -79,7 +79,6 @@ export const rules = [
     why: "Applies when 20 or more people are employed.",
     applies: (p) => p.employees >= 20,
   },
-],
   {
     id: 11,
     name: "Company / LLP Registration",
@@ -104,7 +103,9 @@ export const rules = [
     why: "Units that use a boiler need it inspected and registered.",
     applies: (p) => p.boiler,
   },
-export const phaseById = { 1: 1, 2: 1, 3: 2, 4: 2, 5: 3, 6: 2, 7: 3, 8: 2, 9: 3, 10: 3 }
+]
+
+export const phaseById = { 1: 1, 2: 1, 3: 2, 4: 2, 5: 3, 6: 2, 7: 3, 8: 2, 9: 3, 10: 3, 11: 1, 12: 1, 13: 3 }
 
 export const phaseNames = {
   1: "Phase 1: Registrations (start immediately)",
